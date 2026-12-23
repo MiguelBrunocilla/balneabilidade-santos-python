@@ -1,1 +1,3 @@
 .venv/
+dados/brutos/inmet_2023/
+*.zip
