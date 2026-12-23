@@ -1,6 +1,6 @@
 # Balneabilidade das praias de Santos e a chuva
 
-Meu primeiro projeto com Python. Queria ver se a água das praias de Santos piora depois de chover e quais pontos são piores. O tema veio do estágio na Secretaria de Meio Ambiente, onde eu acompanhava os canais de drenagem.
+Já tinha programado em Python no técnico em Análise e Desenvolvimento de Sistemas na ETEC, e esse é meu primeiro projeto juntando isso com a área ambiental. Queria ver se a água das praias de Santos piora depois de chover e quais pontos são piores. O tema veio do estágio na Secretaria de Meio Ambiente, onde eu acompanhava os canais de drenagem.
 
 Usei as coletas semanais de enterococos da CETESB nos 7 pontos de Santos (2021, 2023, 2024 e 2025) e a chuva da estação do INMET em Bertioga, que é a mais perto.
 
