@@ -21,9 +21,13 @@ Juntei 1.427 coletas semanais de enterococos (bactéria que indica contaminaçã
 
 Chuva fraca quase não muda nada. A diferença aparece com chuva forte: depois de mais de 30 mm em 3 dias, metade das coletas passou do limite, contra 22% sem chuva. A tabela usa só as 895 coletas em que a estação mediu a chuva dos 3 dias anteriores. A correlação de Spearman entre a chuva de 72 h e os enterococos deu 0,25.
 
-Em 2023, o único ano com chuva medida o ano todo, dá pra ver os picos logo depois das chuvas fortes:
+2023 e 2024 são os dois anos em que a estação mediu a chuva o ano todo, então fiz o gráfico ao longo do ano só pra eles. Em 2023 dá pra ver vários picos logo depois das chuvas fortes:
 
 ![Série de 2023](img/serie_temporal_2023.png)
+
+Em 2024 o padrão aparece no fim de janeiro, logo depois de uma chuva de mais de 150 mm, mas também teve picos sem chuva forte em Bertioga, como no fim de maio e entre o fim de junho e julho. Isso mostra que a chuva não é a única causa e que a estação fica em outra cidade, então pode ter chovido em Santos e não lá.
+
+![Série de 2024](img/serie_temporal_2024.png)
 
 ## Diferença entre os pontos
 
@@ -59,6 +63,16 @@ Em 2023, Gonzaga e Boqueirão, que ficam perto do canal 3, foram os piores ponto
 1. `01_extrair_cetesb.ipynb`: leio os PDFs da CETESB com pdfplumber e separo os 7 pontos de Santos. Fiz uma função que funciona pra todos os anos, porque cada ano o PDF vem um pouco diferente (nome dos pontos, datas).
 2. `02_chuva_inmet.ipynb`: leio a chuva de hora em hora do INMET, passo de UTC pro horário de Brasília e somo por dia. O dia só conta se tiver pelo menos 20 das 24 horas medidas.
 3. `03_juntar_e_analisar.ipynb`: calculo a chuva de 24, 48 e 72 h antes de cada coleta, comparo as faixas de chuva, faço os gráficos e o mapa e meço a distância até os canais com geopandas.
+
+## Por que fiz assim
+
+- **Limite de 100 UFC/100 mL:** é o valor que a CETESB usa pra enterococos em água do mar. Pra simplificar, olho se cada coleta passou ou não desse valor.
+- **Chuva dos dias antes da coleta, sem contar o próprio dia:** a CETESB coleta de manhã, então a chuva daquele dia ainda não chegou na praia. Testei 24, 48 e 72 h e usei 72 h nas faixas porque o esgoto dos canais pode levar mais de um dia pra chegar e sair do mar.
+- **Faixas de chuva em vez de só uma correlação:** a relação não é uma linha reta. Chuva fraca quase não muda nada, e o efeito só aparece com chuva forte. Nas faixas isso fica fácil de ver.
+- **Mediana em vez de média:** os valores vão de 1 a mais de 1.000. Uma coleta muito alta puxa a média pra cima, mas não mexe muito na mediana. Pelo mesmo motivo usei escala log nos gráficos ao longo do ano e correlação de Spearman.
+- **Dia de chuva só com 20 das 24 horas medidas:** a estação teve muitas falhas. Sem essa regra, um dia com só 2 horas medidas ia aparecer como se quase não tivesse chovido.
+- **Comparação por ponto com todos os anos:** pra comparar os pontos não preciso da chuva, então aqui entram também 2021 e o fim de 2025.
+- **Distância medida em SIRGAS 2000 / UTM 23S:** é a projeção usada em Santos e mede em metros. Em graus (latitude e longitude) não dá pra medir distância direito.
 
 ## Limitações
 
